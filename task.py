@@ -1,26 +1,35 @@
 
-def show(n, a, b, c):
-    print("Name:", n)
+def calculate_average(marks):
+    return sum(marks) / len(marks)
 
-    if a >= 50:
-        print("Subject 1: Pass")
+
+def get_grade(average):
+    if average >= 80:
+        return "A"
+    elif average >= 70:
+        return "B"
+    elif average >= 60:
+        return "C"
     else:
-        print("Subject 1: Fail")
-
-    if b >= 50:
-        print("Subject 2: Pass")
-    else:
-        print("Subject 2: Fail")
-
-    if c >= 50:
-        print("Subject 3: Pass")
-    else:
-        print("Subject 3: Fail")
-
-    t = a + b + c
-
-    print("Total:", t)
-    print("Percentage:", t / 300 * 100)
+        return "F"
 
 
-show("Ali", 80, 40, 90)
+def print_result(name, m1, m2, m3):
+    marks = [m1, m2, m3]
+    average = calculate_average(marks)
+
+    print("Name:", name)
+    print("Total:", sum(marks))
+    print("Average:", average)
+    print("Grade:", get_grade(average))
+
+
+# Testing the functions
+assert calculate_average([80, 70, 90]) == 80.0
+assert get_grade(80) == "A"
+assert get_grade(70) == "B"
+assert get_grade(60) == "C"
+assert get_grade(59) == "F"
+
+# Run the program
+print_result("Ali", 80, 70, 90)
